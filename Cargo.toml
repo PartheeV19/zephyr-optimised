@@ -7,14 +7,14 @@ edition = "2021"
 actix-web = "4"
 actix-cors = "0.7"
 actix-files = "0.6"
-actix-rt = "2"
-tokio = { version = "1", features = ["full"] }
+tokio = { version = "1", features = ["rt-multi-thread", "fs", "sync", "macros"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 notify = "7"
 notify-debouncer-mini = "0.5"
 rand = "0.8"
-md5 = "0.7"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+mimalloc = { version = "0.1", default-features = false }
 dotenvy = "0.15"
 env_logger = "0.11"
 log = "0.4"
@@ -26,3 +26,4 @@ opt-level = 3
 lto = true
 codegen-units = 1
 strip = true
+panic = "abort"

@@ -19,6 +19,13 @@ fn now_ms() -> f64 {
         * 1000.0
 }
 
+/// Cached directory listing (path → Vec<entries>)
+#[derive(Clone, Debug)]
+pub struct CachedDir {
+    pub entries: Vec<String>,
+    pub cached_at: f64,
+}
+
 /// Shared application state
 pub struct AppState {
     pub config: AppConfig,
@@ -27,6 +34,8 @@ pub struct AppState {
     pub last_fingerprint: RwLock<String>,
     pub carousel_cache: RwLock<Option<Vec<Video>>>,
     pub thumbnail_index: RwLock<HashMap<String, PathBuf>>,
+    // In-memory directory cache — invalidated on file events
+    pub file_cache: RwLock<HashMap<String, CachedDir>>,
 }
 
 impl AppState {
@@ -38,6 +47,7 @@ impl AppState {
             last_fingerprint: RwLock::new(String::new()),
             carousel_cache: RwLock::new(None),
             thumbnail_index: RwLock::new(HashMap::new()),
+            file_cache: RwLock::new(HashMap::new()),
         }
     }
 
@@ -91,6 +101,8 @@ impl AppState {
         *self.library.write().await = None;
         *self.last_fingerprint.write().await = String::new();
         *self.carousel_cache.write().await = None;
+        // Clear file cache on invalidation (file events detected)
+        self.file_cache.write().await.clear();
     }
 
     /// Load disk cache on startup
@@ -201,6 +213,49 @@ impl AppState {
 
         info!("  🖼️  Thumbnail index: {} entries", index.len());
         *self.thumbnail_index.write().await = index;
+    }
+
+    /// Get cached directory listing or read from disk if not cached
+    pub async fn get_cached_dir(self: &Arc<Self>, path: &PathBuf) -> Option<Vec<String>> {
+        let path_str = path.to_string_lossy().to_string();
+        let now = now_ms();
+
+        // Try to get from cache
+        {
+            let cache = self.file_cache.read().await;
+            if let Some(cached) = cache.get(&path_str) {
+                // Cache is fresh (5 minute TTL for directory listings)
+                if (now - cached.cached_at) < 300_000.0 {
+                    return Some(cached.entries.clone());
+                }
+            }
+        }
+
+        // Cache miss or expired, read directory
+        let mut entries = Vec::new();
+        if let Ok(mut rd) = fs::read_dir(path).await {
+            while let Ok(Some(entry)) = rd.next_entry().await {
+                if let Ok(name) = entry.file_name().into_string() {
+                    entries.push(name);
+                }
+            }
+        } else {
+            return None;
+        }
+
+        // Store in cache
+        {
+            let mut cache = self.file_cache.write().await;
+            cache.insert(
+                path_str,
+                CachedDir {
+                    entries: entries.clone(),
+                    cached_at: now,
+                },
+            );
+        }
+
+        Some(entries)
     }
 }
 

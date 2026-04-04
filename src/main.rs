@@ -2,6 +2,10 @@ mod config;
 mod library;
 mod routes;
 
+// High-performance allocator
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -143,8 +147,8 @@ async fn main() -> std::io::Result<()> {
         app
     })
     .bind(("0.0.0.0", port))?
-    .keep_alive(std::time::Duration::from_secs(100))
-    .workers(num_cpus::get())
+    .keep_alive(std::time::Duration::from_secs(75))
+    .workers(num_cpus::get() * 2)  // 2x for filesystem I/O workloads
     .run()
     .await
 }

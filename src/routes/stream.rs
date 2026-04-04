@@ -49,14 +49,15 @@ pub async fn stream_video(
         .to_lowercase();
     let content_type = config::mime_for_video(&ext);
 
-    // ETag based on path + size + mtime
+    // ETag based on path + size + mtime (using fast xxhash instead of MD5)
     let mtime = metadata
         .modified()
         .ok()
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
         .map(|d| d.as_millis())
         .unwrap_or(0);
-    let etag = format!("{:x}", md5::compute(format!("{}-{}-{}", file_path.display(), file_size, mtime)));
+    let etag_input = format!("{}-{}-{}", file_path.display(), file_size, mtime);
+    let etag = format!("{:x}", xxhash_rust::xxh3::xxh3_64(etag_input.as_bytes()));
 
     // ETag match check
     if let Some(if_none_match) = req.headers().get("if-none-match") {
