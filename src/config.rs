@@ -4,7 +4,6 @@ use std::collections::HashSet;
 /// All directory paths derived from ZEPHYR_ROOT
 #[derive(Clone, Debug)]
 pub struct AppConfig {
-    pub zephyr_root: PathBuf,
     pub video_root: PathBuf,
     pub thumb_root: PathBuf,
     pub sprite_root: PathBuf,
@@ -41,7 +40,6 @@ impl AppConfig {
             cache_file: zephyr_root.join("zephyr-cache.json"),
             history_file: zephyr_root.join("zephyr-history.json"),
             favorites_file: zephyr_root.join("zephyr-favorites.json"),
-            zephyr_root,
             port,
         }
     }

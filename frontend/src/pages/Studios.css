@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Studios Page
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.studios-page {
+    position: relative;
+}
+
+.studios-header {
+    margin-bottom: var(--space-10);
+}
+
+.studios-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-4xl);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: var(--space-2);
+}
+
+.studios-subtitle {
+    font-size: var(--font-sm);
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+/* Grid */
+.studios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-5);
+}
+
+/* Card */
+.studios-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    cursor: pointer;
+    overflow: hidden;
+    will-change: transform;
+    transition: border-color 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+
+.studios-card:hover {
+    border-color: rgba(139, 92, 246, 0.2);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 30px rgba(139, 92, 246, 0.08);
+}
+
+.studios-card-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.studios-card-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.studios-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+    transition: transform 0.5s var(--ease-out-expo);
+}
+
+.studios-card-logo-wrapper {
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.5s var(--ease-out-expo);
+}
+
+.studios-card-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.studios-card:hover .studios-card-icon,
+.studios-card:hover .studios-card-logo-wrapper {
+    transform: scale(1.08);
+}
+
+.studios-card-icon.violet {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+}
+
+.studios-card-icon.cyan {
+    background: rgba(6, 182, 212, 0.12);
+    color: #22d3ee;
+}
+
+.studios-card-icon.emerald {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+}
+
+.studios-card-icon.amber {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.studios-card-icon.rose {
+    background: rgba(244, 63, 94, 0.12);
+    color: #fb7185;
+}
+
+.studios-card-name {
+    font-family: var(--font-heading);
+    font-size: var(--font-xl);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.studios-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+}
+
+.studios-card-arrow {
+    position: relative;
+    z-index: 1;
+    color: var(--text-muted);
+    transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.studios-card:hover .studios-card-arrow {
+    color: var(--accent-primary);
+    transform: translateX(4px);
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 768px) {
+    .studios-title {
+        font-size: var(--font-2xl);
+    }
+
+    .studios-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    .studios-card {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .studios-card-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .studios-card-name {
+        font-size: var(--font-lg);
+    }
+}
+
+@media (min-width: 1920px) {
+    .studios-title {
+        font-size: var(--font-5xl);
+    }
+
+    .studios-grid {
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: var(--space-6);
+    }
+
+    .studios-card {
+        padding: var(--space-10) var(--space-8);
+    }
+
+    .studios-card-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .studios-card-name {
+        font-size: var(--font-2xl);
+    }
+}

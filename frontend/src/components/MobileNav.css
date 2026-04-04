@@ -1,0 +1,84 @@
+/* Mobile bottom navigation — only visible on small screens */
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 500;
+        background: rgba(13, 13, 20, 0.92);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+        gap: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+    }
+
+    .mobile-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mobile-nav-item {
+        flex: 0 0 72px;
+        min-width: 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 4px;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        transition: color 0.2s;
+        position: relative;
+        scroll-snap-align: center;
+    }
+
+    .mobile-nav-item.active {
+        color: #c084fc;
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon {
+        filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.5));
+    }
+
+    .mobile-nav-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 25%;
+        right: 25%;
+        height: 2px;
+        border-radius: 0 0 4px 4px;
+        background: transparent;
+        transition: background 0.2s;
+    }
+
+    .mobile-nav-item.active::before {
+        background: linear-gradient(90deg, #f6a6ac, #f7c9cc);
+    }
+
+    .mobile-nav-icon {
+        transition: transform 0.2s;
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon {
+        transform: scale(1.15);
+    }
+
+    .mobile-nav-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+}

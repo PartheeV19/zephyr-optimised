@@ -1,0 +1,102 @@
+/* ─── Video Tooltip Popover ─── */
+.video-tooltip {
+    position: fixed;
+    z-index: 8000;
+    width: 280px;
+    background: rgba(14, 14, 20, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+    pointer-events: none;
+    /* passthrough so it doesn't steal hover */
+}
+
+.video-tooltip-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+}
+
+.video-tooltip-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-tooltip-dur {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.video-tooltip-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.video-tooltip-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.35;
+    margin: 0 0 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-tooltip-meta,
+.video-tooltip-studio {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.video-tooltip-studio {
+    opacity: 0.6;
+}
+
+.video-tooltip-play-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+    transition: opacity 0.15s;
+    pointer-events: all;
+    /* re-enable for the button itself */
+}
+
+.video-tooltip-play-btn:hover {
+    opacity: 0.88;
+}

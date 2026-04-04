@@ -1,0 +1,460 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   EMPTY STATE HERO — Cinematic Experience
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.esh {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* ─── Floating Geometric Shapes ─── */
+.esh-geo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.esh-shape {
+    position: absolute;
+    border: 1px solid;
+    opacity: 0;
+    animation: shapeFloat var(--dur) var(--delay) ease-in-out infinite;
+}
+
+.esh-shape-1 {
+    width: 80px;
+    height: 80px;
+    top: 12%;
+    left: 8%;
+    border-color: rgba(255, 107, 53, 0.2);
+    border-radius: 20%;
+    transform: rotate(45deg);
+}
+
+.esh-shape-2 {
+    width: 50px;
+    height: 50px;
+    top: 25%;
+    right: 12%;
+    border-color: rgba(247, 147, 30, 0.15);
+    border-radius: 50%;
+}
+
+.esh-shape-3 {
+    width: 40px;
+    height: 40px;
+    bottom: 25%;
+    left: 15%;
+    border-color: rgba(183, 65, 14, 0.15);
+    border-radius: 10%;
+    transform: rotate(30deg);
+}
+
+.esh-shape-4 {
+    width: 100px;
+    height: 100px;
+    bottom: 15%;
+    right: 8%;
+    border-color: rgba(255, 107, 53, 0.1);
+    border-radius: 30%;
+    transform: rotate(-20deg);
+}
+
+.esh-shape-5 {
+    width: 30px;
+    height: 30px;
+    top: 50%;
+    left: 5%;
+    border-color: rgba(139, 69, 19, 0.15);
+    border-radius: 50%;
+}
+
+.esh-shape-6 {
+    width: 60px;
+    height: 60px;
+    top: 8%;
+    right: 25%;
+    border-color: rgba(247, 147, 30, 0.1);
+    border-radius: 15%;
+    transform: rotate(15deg);
+}
+
+@keyframes shapeFloat {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        opacity: 0.35;
+        transform: translateY(-20px) rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        opacity: 0.2;
+        transform: translateY(-10px) rotate(180deg) scale(0.95);
+    }
+
+    75% {
+        opacity: 0.3;
+        transform: translateY(-25px) rotate(270deg) scale(1.05);
+    }
+}
+
+/* ─── Floating Icons ─── */
+.esh-float-icon {
+    position: absolute;
+    pointer-events: none;
+    filter: blur(0.5px);
+}
+
+/* ─── Ring Pulses ─── */
+.esh-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.esh-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(139, 92, 246, 0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.esh-ring-1 {
+    width: 300px;
+    height: 300px;
+    animation: ringPulse 4s ease-in-out infinite;
+}
+
+.esh-ring-2 {
+    width: 450px;
+    height: 450px;
+    animation: ringPulse 4s 0.8s ease-in-out infinite;
+}
+
+.esh-ring-3 {
+    width: 600px;
+    height: 600px;
+    animation: ringPulse 4s 1.6s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ─── Holographic Card ─── */
+.esh-card {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 56px;
+    background: rgba(10, 10, 20, 0.6);
+    border-radius: 28px;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    max-width: 520px;
+    width: 100%;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+/* Holographic border */
+.esh-card-border {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.3),
+            rgba(6, 182, 212, 0.2),
+            rgba(244, 114, 182, 0.2),
+            rgba(139, 92, 246, 0.3));
+    background-size: 400% 400%;
+    animation: holoBorder 8s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes holoBorder {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Shine sweep */
+.esh-card-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.03) 40%,
+            rgba(255, 255, 255, 0.06) 50%,
+            rgba(255, 255, 255, 0.03) 60%,
+            transparent 80%);
+    background-size: 200% 100%;
+    animation: shineSweep 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shineSweep {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ─── Icon Container ─── */
+.esh-icon-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(247,161,168,0.15), rgba(247,186,190,0.1));
+    border: 1px solid rgba(247,161,168,0.2);
+    color: var(--accent-primary, #f6a6ac);
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.esh-icon-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 30px;
+    border: 1px dashed rgba(139, 92, 246, 0.15);
+    animation: spinSlow 20s linear infinite;
+}
+
+/* ─── Text ─── */
+.esh-title {
+    font-family: 'Sora', var(--font-heading, 'JetBrains Mono'), system-ui, sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.esh-subtitle {
+    font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 340px;
+}
+
+/* ─── Typewriter Tip ─── */
+.esh-tip {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(247,161,168,0.05);
+    border: 1px solid rgba(247,161,168,0.12);
+    border-radius: 14px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.esh-tip-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(247,161,168,0.8);
+    margin-bottom: 8px;
+}
+
+.esh-tip-text {
+    font-family: var(--font-body, 'JetBrains Mono'), monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    min-height: 18px;
+    line-height: 1.5;
+}
+
+.esh-cursor {
+    color: var(--accent-primary, #f6a6ac);
+    font-weight: 300;
+    margin-left: 1px;
+}
+
+.esh-cursor.typing {
+    animation: cursorBlink 0.6s step-end infinite;
+}
+
+.esh-cursor.idle {
+    animation: cursorBlink 1.2s step-end infinite;
+}
+
+@keyframes cursorBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ─── Steps ─── */
+.esh-steps {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.esh-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.esh-step:hover {
+    background: rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.15);
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+.esh-step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Light Beam ─── */
+.esh-beam {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 200px;
+    background: radial-gradient(ellipse at center bottom,
+            rgba(139, 92, 246, 0.08) 0%,
+            transparent 70%);
+    pointer-events: none;
+    animation: beamPulse 4s ease-in-out infinite;
+}
+
+@keyframes beamPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translateX(-50%) scaleY(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scaleY(1.2);
+    }
+}
+
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .esh-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+
+    .esh-icon-wrap {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+    }
+
+    .esh-steps {
+        gap: 8px;
+    }
+
+    .esh-step {
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
+    .esh-float-icon {
+        display: none;
+    }
+
+    .esh-ring-3 {
+        display: none;
+    }
+}

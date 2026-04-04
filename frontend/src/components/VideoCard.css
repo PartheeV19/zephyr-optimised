@@ -1,0 +1,520 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   VideoCard — Awwwards Premium
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.video-card {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--bg-surface);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+    will-change: transform;
+    /* Isolate each card: prevents layout/paint changes from one card cascading to all others */
+    contain: layout style paint;
+    /* Skip rendering entirely when off-screen (major win with 100+ cards in DOM) */
+    content-visibility: auto;
+    /* Reserve space so scroll position doesn't jump as cards enter viewport */
+    contain-intrinsic-size: 0 300px;
+}
+
+/* Compact mode for industrial dashboard */
+.video-card.compact {
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    contain-intrinsic-size: 0 200px;
+}
+
+.video-card.compact:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.2);
+}
+
+.video-card:hover {
+    border-color: rgba(229, 9, 20, 0.4);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(229, 9, 20, 0.25),
+        inset 0 1px 0 rgba(229, 9, 20, 0.1);
+}
+
+/* Watched state — subtle opacity dim */
+.video-card--watched {
+    opacity: 0.72;
+    transition: opacity 0.3s ease;
+}
+
+.video-card--watched:hover {
+    opacity: 1;
+}
+
+/* ─── Skeleton shimmer ─── */
+.video-card-skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.01) 0%,
+            rgba(255, 255, 255, 0.05) 40%,
+            rgba(255, 255, 255, 0.01) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 2s linear infinite;
+    backdrop-filter: blur(4px); /* subtle blur makes it feel more premium */
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ─── Watch progress bar (YouTube-style red) ─── */
+.video-card-watch-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 6;
+}
+
+.video-card-watch-fill {
+    height: 100%;
+    background: #f00;
+    border-radius: 0 2px 2px 0;
+    transition: width 0.3s ease;
+}
+
+/* ─── Watched badge ─── */
+.video-card-watched-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(34, 197, 94, 0.95);
+    padding: 3px 7px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+
+/* Thumbnail wrapper */
+.video-card-thumb {
+    position: relative;
+    /* Removed the forced aspect ratio so it snaps to the actual image shape */
+    display: flex;
+    /* ensures no whitespace below image */
+    justify-content: center;
+    background: transparent;
+    /* Remove background so nothing shows on sides */
+    overflow: hidden;
+}
+
+.video-card-thumbnail {
+    /* Use static relative positioning so the image pushes the container size naturally */
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ensure the whole image is visible without cropping/blurring */
+
+.video-card-thumbnail.loaded {
+    opacity: 1;
+}
+
+/* Fade thumbnail out when sprite preview is active */
+.video-card-thumbnail.previewing {
+    opacity: 0 !important;
+    transition: opacity 0.3s ease;
+}
+
+
+
+/* Ultra-slow ken burns on hover — cinematic
+   Disabled zooming as it blurs 'contain' fit images. */
+.video-card:hover .video-card-thumbnail.loaded {
+    transform: none;
+}
+
+.video-card-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            transparent 10%,
+            rgba(5, 5, 8, 0.3) 50%,
+            rgba(5, 5, 8, 0.95) 100%);
+    z-index: 3;
+}
+
+/* .video-card-color removed */
+
+/* Play button */
+.video-card-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    z-index: 5;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(229, 9, 20, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: all 0.5s var(--ease-out-expo);
+    box-shadow: 0 0 40px rgba(229, 9, 20, 0.35);
+}
+
+.video-card:hover .video-card-play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Scrub Progress Bar ─── */
+.video-card-scrub {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.video-card-scrub-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary, #f7c9cc));
+    border-radius: 0 2px 2px 0;
+    transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+}
+
+/* ─── PREVIEW badge ─── */
+.video-card-preview-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(139, 92, 246, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: badge-pop 0.25s var(--ease-out-expo) both;
+    pointer-events: none;
+}
+
+@keyframes badge-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Sprite preview overlay — must be above gradient (z-index: 3) */
+.video-card-sprite {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Inline HTML5 Video Preview */
+.video-card-inline-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 4;
+    background: #000;
+    opacity: 0;
+    animation: fade-in-video 0.4s ease forwards;
+}
+
+@keyframes fade-in-video {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─── Duration badge (YouTube-style) ─── */
+.video-card-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 5;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+
+/* Extension badge */
+.video-card-ext {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 5;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: rgba(139, 92, 246, 0.95);
+    border-radius: var(--radius-sm);
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* ─── Heart / Favorite ─── */
+.video-card-heart {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 6;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s var(--ease-out-expo);
+    border: none;
+}
+
+.video-card:hover .video-card-heart {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.video-card-heart:hover {
+    background: rgba(0, 0, 0, 0.65);
+    color: #f43f5e;
+    transform: scale(1.15) !important;
+}
+
+.video-card-heart.liked {
+    opacity: 1;
+    transform: scale(1);
+    color: #f43f5e;
+    background: rgba(244, 63, 94, 0.15);
+}
+
+.video-card-heart.liked:hover {
+    background: rgba(244, 63, 94, 0.25);
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.3);
+}
+
+/* Info — fixed height to prevent vertical grid jumping on hover */
+.video-card-info {
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.video-card-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: text-shadow 0.3s ease;
+}
+
+.video-card:hover .video-card-title {
+    background: linear-gradient(90deg, #fff 0%, var(--accent-primary, #a78bfa) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.video-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+}
+
+.video-card-meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: 0.4;
+}
+
+.video-card-meta-studio {
+    color: var(--accent-primary);
+    font-weight: 500;
+}
+
+.video-card-size {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 768px) {
+    .video-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        /* Smaller intrinsic size on mobile for paint savings */
+        contain-intrinsic-size: 0 260px;
+    }
+
+    /* Always show play button on touch devices — no hover */
+    .video-card .video-card-play {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    .video-card-play {
+        width: 42px;
+        height: 42px;
+    }
+
+    .video-card-info {
+        padding: var(--space-3);
+        height: 52px;
+    }
+
+    .video-card-title {
+        font-size: var(--font-xs);
+    }
+
+    .video-card-meta {
+        font-size: 10px;
+    }
+
+    .video-card-ext {
+        font-size: 8px;
+        padding: 2px 6px;
+    }
+
+    /* Duration badge slightly larger on mobile for readability */
+    .video-card-duration {
+        font-size: 12px;
+        padding: 3px 7px;
+    }
+
+    /* Always show heart on mobile — no hover state on touch */
+    .video-card-heart {
+        opacity: 1;
+        transform: scale(0.9);
+    }
+
+    .video-card-scrub {
+        display: none;
+        /* hide scrub on mobile */
+    }
+}
+
+/* Very narrow phones — tighten card info further */
+@media (max-width: 480px) {
+    .video-card-info {
+        padding: var(--space-2) var(--space-3);
+        height: 46px;
+    }
+
+    .video-card-title {
+        font-size: 11px;
+    }
+
+    .video-card-play {
+        width: 36px;
+        height: 36px;
+    }
+
+    .video-card-heart {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .video-card-play {
+        width: 68px;
+        height: 68px;
+    }
+
+    .video-card-info {
+        padding: var(--space-5);
+    }
+
+    .video-card-title {
+        font-size: var(--font-base);
+    }
+}
+
+@media (min-width: 2560px) {
+    .video-card-play {
+        width: 76px;
+        height: 76px;
+    }
+
+    .video-card-title {
+        font-size: var(--font-md);
+    }
+}

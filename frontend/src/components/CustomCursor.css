@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Custom Cursor — Awwwards signature
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Hide default cursor globally */
+*,
+*::before,
+*::after {
+    cursor: none !important;
+}
+
+.custom-cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    pointer-events: none;
+    z-index: 99999;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.3s ease;
+}
+
+.custom-cursor.visible {
+    opacity: 1;
+}
+
+.custom-cursor.hovering {
+    width: 48px;
+    height: 48px;
+    background: rgba(139, 92, 246, 0.5);
+    mix-blend-mode: normal;
+}
+
+.custom-cursor.clicking {
+    width: 32px;
+    height: 32px;
+}
+
+/* Outer ring */
+.custom-cursor-ring {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    z-index: 99998;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.custom-cursor-ring.visible {
+    opacity: 1;
+}
+
+.custom-cursor-ring.hovering {
+    width: 60px;
+    height: 60px;
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.custom-cursor-ring.clicking {
+    width: 44px;
+    height: 44px;
+}
+
+/* Don't show on touch devices */
+@media (pointer: coarse) {
+
+    .custom-cursor,
+    .custom-cursor-ring {
+        display: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        cursor: auto !important;
+    }
+}
